@@ -1,0 +1,26 @@
+name: Snapshot
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Set snapshot version from the commit
+        run: echo "ORG_GRADLE_PROJECT_extensionSnapshot=${GITHUB_SHA:0:7}-SNAPSHOT" >> "$GITHUB_ENV"
+      - name: Build and publish to Sonatype
+        env:
+          CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
+          CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
+        run: ./gradlew :box3d:core:check publishSnapshot

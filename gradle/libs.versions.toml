@@ -1,0 +1,13 @@
+[versions]
+extensionRelease = "0.0.1"
+libfdx = "62219e0-SNAPSHOT"
+jbox3d = "-SNAPSHOT"
+easyPublishing = "0.1.2"
+
+[plugins]
+easyPublishing = { id = "com.github.xpenatan.easy-publishing", version.ref = "easyPublishing" }
+
+[libraries]
+jbox3d-core = { module = "com.github.xpenatan.jBox3D:core", version.ref = "jbox3d" }
+libfdx-graphics = { module = "io.github.libfdx:graphics", version.ref = "libfdx" }
+libfdx-g3d = { module = "io.github.libfdx:g3d", version.ref = "libfdx" }
